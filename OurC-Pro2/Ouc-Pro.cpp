@@ -110,13 +110,13 @@ class Parser {
   bool mRecordCpstat ;
   Scaner mScaner ;
   bool mStat ;
-  bool mIsDone ;  // init false   ¬O¤£¬ODone() ­n°õ¦æ 
-  bool mInFundef ; // inti false  ¬O¤£¬O¦bfunction define ¸Ì­± 
+  bool mIsDone ;  // init false   æ˜¯ä¸æ˜¯Done() è¦åŸ·è¡Œ 
+  bool mInFundef ; // inti false  æ˜¯ä¸æ˜¯åœ¨function define è£¡é¢ 
   bool mInFunctCp ;
   bool mIsFunPara ; // inti false 
-  bool mIsfuncCallArg ;  // ¬O¤£¬O function call
+  bool mIsfuncCallArg ;  // æ˜¯ä¸æ˜¯ function call
   string mFunCallName ;
-  vector<string>mFuncCallArg ; // fuction call ¤¤passªº°Ñ¼Æ 
+  vector<string>mFuncCallArg ; // fuction call ä¸­passçš„åƒæ•¸ 
   vector<string> mFunPara ;
   string mUnDefineToken ;
   string mDefFunction ;
@@ -125,8 +125,8 @@ class Parser {
   vector<Parameter>mCurVar ;
   vector<FunctTAB>mGlobalFunct ;
   vector<string>mCurCPState ;
-  vector<DefineMessage> mDefineVarInfo ; // define µ²§ô­n²MªÅ  
-  DefineMessage mFuncDef ; // define µ²§ô­n²MªÅ 
+  vector<DefineMessage> mDefineVarInfo ; // define çµæŸè¦æ¸…ç©º  
+  DefineMessage mFuncDef ; // define çµæŸè¦æ¸…ç©º 
   bool Compare( string str ) ;
 public:
   void PrintSpace( bool temp, int num ) ;
@@ -916,7 +916,7 @@ void Parser::FunctDef_No_ID( bool &correct, float &value ) {
 } // Parser::FunctDef_No_ID()
 
 void Parser::Definition( bool &correct ) {
-  // ¦buser input·|¥ıpeektoken¬İ¬O­n¤£­n¶idefine, ¤]´N¬O»¡¶i³o­Ófunction¥Nªí¤U­Ótoken"¤@©w"¬O«¬§O 
+  // åœ¨user inputæœƒå…ˆpeektokençœ‹æ˜¯è¦ä¸è¦é€²define, ä¹Ÿå°±æ˜¯èªªé€²é€™å€‹functionä»£è¡¨ä¸‹å€‹token"ä¸€å®š"æ˜¯å‹åˆ¥ 
   //     :           VOID Identifier function_definition_without_ID 
   //     | type_specifier Identifier function_definition_or_declarators
 
@@ -1053,7 +1053,7 @@ void Parser::Funct_def_declar( bool &correct, float &value, string name, Type ty
     // mCurCPState.clear() ;
     return ;
   } // if()
-  else { // "Declar" ;  ¤U­Ótopken ·|¬O '[' or ',' or ';' ( ©|¥¼get ) 
+  else { // "Declar" ;  ä¸‹å€‹topken æœƒæ˜¯ '[' or ',' or ';' ( å°šæœªget ) 
     Rest_of_declarators( rest_of_decCorrect, rest_of_decValue, name, type ) ;
     if ( !rest_of_decCorrect ) {
       correct = false ;
@@ -1072,14 +1072,14 @@ void Parser::Rest_of_declarators( bool &correct, float &value, string name, Type
   Type tokenType ;
   float tokenValue ;
   bool entryFirst = false ; 
-  mScaner.PeekToken( tokenType, tokenValue ) ;  // ¤w¸g½T©w·|¬O'[' ©Î¬O ',' ©Î¬O ';' ³o¤T­Ótoken 
+  mScaner.PeekToken( tokenType, tokenValue ) ;  // å·²ç¶“ç¢ºå®šæœƒæ˜¯'[' æˆ–æ˜¯ ',' æˆ–æ˜¯ ';' é€™ä¸‰å€‹token 
   Parameter first ;
   first.name = name ;
   first.type = type ;
   first.reference = false ;
   // cout << "Init: " << type << endl ;
   if ( tokenType != LEFT_MID_PAREN && tokenType != DOT && tokenType != SEMICOLON ) {
-    // ¤W¤@¼h¬O declaration ªº¸Ü´NÁÙ¬O­n§PÂ_token ¦]¬°µLªk½T©w 
+    // ä¸Šä¸€å±¤æ˜¯ declaration çš„è©±å°±é‚„æ˜¯è¦åˆ¤æ–·token å› ç‚ºç„¡æ³•ç¢ºå®š 
     correct = false ;
     value = 0.0 ;
     mScaner.GetToken( tokenType, tokenValue ) ; // Get ERROR TOKEN
@@ -1180,7 +1180,7 @@ void Parser::Rest_of_declarators( bool &correct, float &value, string name, Type
 void Parser::Formal_parameter_list( bool &correct, float &value ) {
   // type_specifier [ '&' ] Identifier [ '[' Constant ']' ] 
   // { ',' type_specifier [ '&' ] Identifier [ '[' Constant ']' ] }
-  // «e¤@­Ótoken¥²©w¬O¥ª¬A¸¹ 
+  // å‰ä¸€å€‹tokenå¿…å®šæ˜¯å·¦æ‹¬è™Ÿ 
   Type tokenType ;
   float tokenValue ;
   Parameter temp ;
@@ -2728,7 +2728,7 @@ void Parser::Unsigned_unary_exp( bool &correct, float &value ) {
     correct = true ;
     value = expValue ;
   } // if()
-  else {  // tokenType == ID // ¥Ø«eTOKEN¬OID 
+  else {  // tokenType == ID // ç›®å‰TOKENæ˜¯ID 
     if ( !FindID( mScaner.GetCurToken() ) ) {
       correct = false ;
       value = 0.0 ;
@@ -3017,7 +3017,7 @@ int main() {
   string num ;
   cin >> num ;
   char ch ;
-  cin.get( ch ) ; // Get ´«¦æ 
+  cin.get( ch ) ; // Get æ›è¡Œ 
   // Scaner scaner1 ;
   // scaner1.Init() ;
   Parser parser ;
